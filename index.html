@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokkai Mondai 55+ N2 - 問題III Hiểu tổng hợp (Bài 1–4)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 17.5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { border: 1.5px solid var(--pink-border); background: var(--pink-soft); color: var(--pink-dark); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.18s; }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn { border: none; border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); transition: all 0.2s; }
+    .tab-btn.active { background: var(--pink-dark); color: #fff; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28); }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .intro-box { font-size: 15px; color: #5c3d47; background: #fff0f4; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.6; }
+
+    .passage-card { background: #fff9fb; border: 1.5px solid var(--pink-border); border-left: 6px solid var(--pink-dark); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .sec-label { display: inline-block; background: var(--pink-dark); color: #fff; font-size: 12.5px; font-weight: 800; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+
+    .jp-text { font-size: var(--reading-size); line-height: 1.85; color: #24191c; }
+    .jp-text u { text-decoration: none; border-bottom: 2.5px solid var(--pink-dark); padding-bottom: 1px; font-weight: 700; color: #b0305a; }
+
+    .vi-trans { display: none; margin-top: 8px; padding: 10px 14px; background: #fff0f4; border-radius: 10px; font-size: calc(var(--reading-size) - 2px); line-height: 1.6; color: #5d3e48; border-left: 3px solid var(--pink-mid); }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box { margin-bottom: 16px; padding: 10px 14px; background: #fff; border: 1px dashed #e7bdcc; border-radius: 12px; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+    .question-card { background: #fff; border: 1.5px solid #f0d7e0; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-title { font-size: calc(var(--reading-size) - 0.5px); font-weight: 800; color: var(--pink-dark); margin-bottom: 4px; }
+    .q-vi { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: none; }
+    .q-vi.show { display: block; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ebd0da; background: #fff; font-size: calc(var(--reading-size) - 1.5px); line-height: 1.5; color: var(--text-main); cursor: pointer; transition: all 0.18s; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-num { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink-dark); background: #fff6f9; transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box { display: none; margin-top: 10px; padding: 10px 14px; background: #fff9fb; border-left: 3px solid var(--pink-dark); border-radius: 8px; font-size: 14.5px; line-height: 1.6; color: #4b363d; }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toggle-btn { flex: 1; min-width: 170px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid var(--pink-border); transition: all 0.18s; }
+    .toggle-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel { display: none; background: #fff9fb; border: 1.5px dashed #e5b3c4; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--pink-dark); margin-bottom: 10px; }
+
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.vocab-table th, table.vocab-table td { padding: 9px 10px; border-bottom: 1px solid #f2d5df; text-align: left; }
+    table.vocab-table th { background: #ffe9f0; color: var(--pink-dark); font-weight: 800; }
+    .hv-tag { font-size: 12px; font-weight: 700; color: var(--pink-dark); background: #fff0f4; padding: 2px 7px; border-radius: 6px; }
+
+    .footer-nav { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+    .nav-step-btn { border: none; background: var(--pink-dark); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen { display: none; text-align: center; padding: 40px 24px; background: #fff9fb; border: 1.5px solid var(--pink-border); border-radius: 22px; margin: 10px 0 18px; animation: fadeIn 0.35s ease; }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title { font-size: 26px; font-weight: 800; color: var(--pink-dark); margin-bottom: 12px; }
+    .finish-score { display: inline-block; font-size: 19px; font-weight: 800; color: var(--ok-text); background: var(--ok-bg); border: 1.5px solid var(--ok-border); padding: 8px 22px; border-radius: 999px; margin-bottom: 16px; }
+    .finish-msg { font-size: 16px; color: var(--text-sub); line-height: 1.7; margin-bottom: 24px; }
+    .finish-btn { border: none; background: var(--pink-dark); color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25); }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 N2読解問題55+ — 問題III 統合理解 (Hiểu tổng hợp)</div>
+        <div class="brand-sub">Bài 1–4 • 8 câu hỏi trắc nghiệm</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 8 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>問題III — Bài 1–4</strong> của sách <em>N2読解問題55+</em>!<br />
+        Tiếp tục sang các bài tiếp theo (<strong>Bài 5–8</strong>) nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 1,
+    "title": "問題III-1 (Bài 1)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 48–49)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "結婚について質問しました。3人の女性の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về hôn nhân. Hãy đọc ý kiến của 3 người phụ nữ rồi chọn đáp án đúng nhất cho các câu hỏi sau.",
+    "sections": [
+      {
+        "label": "Aさん (34歳)",
+        "jp": "私は結婚に興味がありません。実は私の両親は私が小学生の時に離婚しました。私の父はお酒を飲まなければとても優しくていい人ですが、毎晩お酒を飲んでは母を殴っていました。私はその光景が忘れられなくて男の人が信用できないのです。親切で優しい人に出会ってもつい父のようになるのではと考えてしまうのです。幸い給料は安いけれど好きな仕事につくことができました。それに独身の友だちも大勢いるので、一緒に旅行したり買い物に行ったりして楽しんでいます。今が人生で一番いいとさえ思えます。",
+        "vi": "Tôi không có hứng thú với hôn nhân. Thực ra bố mẹ tôi đã ly hôn hồi tôi học tiểu học. Bố tôi khi không uống rượu thì rất hiền lành và tốt bụng, nhưng tối nào uống rượu xong cũng đánh mẹ tôi. Tôi không thể quên được cảnh tượng đó nên không thể tin tưởng đàn ông. Dù có gặp người tốt bụng, dịu dàng thì tôi vẫn lỡ nghĩ rằng nhỡ sau này anh ta lại giống bố mình thì sao. May mắn là tuy lương thấp nhưng tôi đã tìm được công việc mình thích. Hơn nữa bạn bè độc thân cũng rất nhiều, chúng tôi cùng đi du lịch, đi mua sắm rất vui. Thậm chí tôi cảm thấy hiện tại là quãng thời gian tuyệt nhất cuộc đời."
+      },
+      {
+        "label": "Bさん (25歳)",
+        "jp": "私の父も兄も医者ですから私はできればお医者さんと結婚したいです。医者の生活についてよくわかっていますし、今と同じぐらいのレベルの生活がしたいからです。ですからお医者さんなら出身大学はどこでも気にしません。また結婚後も両親の家の側に住みたいと思っています。両親もそれを望んでいますし、お金の援助もしてくれると言っています。私は料理が上手ですし家事が嫌いではありません。ですからいい奥さんになれると思います。",
+        "vi": "Bố và anh trai tôi đều là bác sĩ nên nếu có thể tôi muốn kết hôn với bác sĩ. Là vì tôi hiểu rất rõ về cuộc sống của bác sĩ, và muốn duy trì mức sống tương đương hiện tại. Vì thế nếu là bác sĩ thì tốt nghiệp trường đại học nào tôi cũng không bận tâm. Ngoài ra sau khi kết hôn tôi cũng muốn sống gần nhà bố mẹ. Bố mẹ tôi cũng mong vậy và bảo sẽ hỗ trợ tiền bạc cho chúng tôi. Tôi nấu ăn ngon và không ghét việc nhà, nên tôi nghĩ mình có thể trở thành một người vợ tốt."
+      },
+      {
+        "label": "Cさん (21歳)",
+        "jp": "私は大学を卒業したら教師になりたいです。私の家は父も母も教師ですから2人は一緒に家事をしています。2人を見ていて結婚はお互いに協力しなければ継続できないと思いました。ですから私は性格が重要だと考えています。私もいい人を見つけて幸せな家庭を築きたいです。",
+        "vi": "Sau khi tốt nghiệp đại học tôi muốn trở thành giáo viên. Nhà tôi cả bố lẫn mẹ đều là giáo viên nên hai người cùng nhau làm việc nhà. Nhìn hai người, tôi nghĩ rằng hôn nhân nếu không hợp tác với nhau thì không thể duy trì lâu dài được. Vì vậy tôi cho rằng tính cách là điều quan trọng. Tôi cũng muốn tìm một người tốt và xây dựng một gia đình hạnh phúc."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 3人の結婚観に一番影響を与えているのは何か。",
+        "q_vi": "Câu 1: Điều gì ảnh hưởng lớn nhất đến quan niệm hôn nhân của cả 3 người?",
+        "options": [
+          "家庭の環境",
+          "仕事",
+          "生活の程度",
+          "友人"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Cả 3 người đều hình thành quan niệm hôn nhân từ <strong>hoàn cảnh gia đình (家庭の環境)</strong> của chính mình:<br/>• A: Bố mẹ ly hôn, bố uống rượu đánh mẹ.<br/>• B: Bố và anh trai đều là bác sĩ.<br/>• C: Bố và mẹ đều là giáo viên, cùng làm việc nhà."
+      },
+      {
+        "q": "問2 3人に現在共通することは何か。",
+        "q_vi": "Câu 2: Điểm chung hiện tại của cả 3 người là gì?",
+        "options": [
+          "結婚観が同じこと",
+          "家が金持ちだということ",
+          "仕事を持っていること",
+          "結婚する相手がいないこと"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Hiện tại cả A (độc thân vui vẻ), B (muốn lấy bác sĩ nếu có thể), C (muốn tìm người tốt) đều <strong>chưa có đối tượng kết hôn (結婚する相手がいないこと)</strong>."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "離婚する",
+        "hira": "りこんする",
+        "hv": "LY HÔN",
+        "meaning": "ly hôn"
+      },
+      {
+        "word": "殴る",
+        "hira": "なぐる",
+        "hv": "ẨU",
+        "meaning": "đánh đập"
+      },
+      {
+        "word": "光景",
+        "hira": "こうけい",
+        "hv": "QUANG CẢNH",
+        "meaning": "cảnh tượng"
+      },
+      {
+        "word": "援助",
+        "hira": "えんじょ",
+        "hv": "VIỆN TRỢ",
+        "meaning": "hỗ trợ, giúp đỡ"
+      },
+      {
+        "word": "継続する",
+        "hira": "けいぞくする",
+        "hv": "KẾ TỤC",
+        "meaning": "duy trì, tiếp tục"
+      },
+      {
+        "word": "結婚観",
+        "hira": "けっこんかん",
+        "hv": "KẾT HÔN QUAN",
+        "meaning": "quan niệm về hôn nhân"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "問題III-2 (Bài 2)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 50–51)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "家を買うことについて質問しました。3人の答えを読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về việc mua nhà. Hãy đọc câu trả lời của 3 người rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "A氏",
+        "jp": "家は基本的にはインフレ気味のときは買った方が、デフレの時は借りたほうが得になります。購入する場合は収入の2割以下のローンで済むようにしましょう。どちらが得かだけを考えると、支払う金額にはそれほど違いが出ないでしょう。買った場合はローンや修繕費などを払わなければなりませんし、賃貸の場合は主に家賃だけで済みます。しかし買えば家が残ります。厳しい経済情勢の中、ローンを払い続けることができるなら買ったほうがいいと思います。",
+        "vi": "Về cơ bản, nhà ở khi lạm phát nên mua, còn khi giảm phát nên thuê sẽ có lợi hơn. Nếu mua, hãy cố gắng để khoản vay trả góp dưới 20% thu nhập. Nếu chỉ xét bên nào lợi hơn thì số tiền chi trả cũng không chênh lệch mấy. Khi mua phải trả tiền vay và phí sửa chữa, còn thuê chủ yếu chỉ tốn tiền nhà. Nhưng mua thì sẽ còn lại căn nhà. Trong tình hình kinh tế khó khăn, nếu có thể tiếp tục trả góp được thì tôi nghĩ nên mua."
+      },
+      {
+        "label": "B氏",
+        "jp": "最近は（注）サブプライム問題を経験したために家を買うのを止めたという人が出てきました。ローンを払うために無理をして破産した人もいます。ローンはその人を縛ります。会社を辞めたくてもローンのことを考えるとできません。またどんなに大きな会社でもそのまま継続する保証はありません。賃貸ならどこへ引っ越すのも自由です。最近は日本の礼金や契約更新料などの悪い習慣を止めようという動きもあります。賃貸物件も余っている状態ですから家は借りやすくなっています。",
+        "vi": "Gần đây sau khủng hoảng cho vay dưới chuẩn (chú thích), nhiều người đã từ bỏ ý định mua nhà. Có người cố quá để trả góp rồi phá sản. Khoản vay trói buộc con người: dù muốn nghỉ việc cũng không dám nghĩ đến. Hơn nữa công ty lớn đến đâu cũng chẳng có gì đảm bảo sẽ tồn tại mãi. Nếu thuê nhà thì muốn chuyển đi đâu cũng tự do. Gần đây cũng có xu hướng bỏ các tập tục không hay ở Nhật như tiền lễ, phí gia hạn hợp đồng. Nhà cho thuê đang dư thừa nên việc thuê nhà ngày càng dễ dàng hơn."
+      },
+      {
+        "label": "C氏",
+        "jp": "家を買うことは投資と考えるべきです。ですからあまり値下がりしない地域の物件を選ぶことが重要です。いくら家賃を払わなくて済むと言っても、家そのものが値下がりしては損するからです。家を買ってもそれが現在の家賃よりかなり高く貸せるなら、しばらく引っ越すのを我慢するのも1つの手段でしょう。また生活にゆとりができるともっといい家に住みたくなるかもしれませんが、お金持ちならともかく普通の収入の人なら貸すためにもう1軒買うほうがいいでしょう。",
+        "vi": "Nên coi việc mua nhà là một khoản đầu tư. Vì vậy việc chọn bất động sản ở khu vực ít mất giá là rất quan trọng. Dù có nói khỏi phải trả tiền thuê nhà nhưng nếu chính căn nhà mất giá thì vẫn lỗ. Kể cả đã mua nhà mà có thể cho thuê với giá cao hơn hẳn tiền thuê hiện tại, thì tạm hoãn chuyển vào ở một thời gian cũng là một cách. Ngoài ra khi cuộc sống dư dả có thể bạn sẽ muốn ở nhà đẹp hơn, nhưng nếu là người thu nhập bình thường (không phải đại gia) thì nên mua thêm 1 căn nữa để cho thuê sẽ tốt hơn."
+      }
+    ],
+    "notes": [
+      "（注）サブプライム問題：アメリカで多くの低所得者層向けの住宅ローンの支払いが滞ったことにより生じた問題 (vấn đề khủng hoảng cho vay mua nhà dưới chuẩn tại Mỹ)"
+    ],
+    "questions": [
+      {
+        "q": "問1 家を買うことに積極的に賛成しているのは誰か。",
+        "q_vi": "Câu 1: Ai là người tích cực tán thành việc mua nhà?",
+        "options": [
+          "A氏",
+          "B氏",
+          "C氏",
+          "A氏とC氏"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng (C氏):</strong> Ông A chỉ bảo 'tùy tình hình lạm phát/giảm phát và nếu trả được nợ thì mua'. Ông B khuyên không nên mua. Riêng ông <strong>C</strong> coi mua nhà là đầu tư sinh lời, thậm chí khuyên mua thêm căn thứ 2 để cho thuê."
+      },
+      {
+        "q": "問2 3人は家を買うことについて何と言っているか。",
+        "q_vi": "Câu 2: 3 người nói gì về việc mua nhà?",
+        "options": [
+          "A氏とB氏はローンが払えないと困る、C氏は借りないと言っている。",
+          "A氏は買わないと損だ、B氏は買わない、C氏は買って損はないと言っている。",
+          "A氏とB氏は住むために、C氏は貸すために買ったほうがいいと言っている。",
+          "A氏は状況を見て買え、B氏は買わないほうがいい、C氏は投資も考えろと言っている。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Tóm tắt chính xác cả 3 quan điểm: A (xem xét tình hình kinh tế mà mua), B (không nên mua, thuê tự do hơn), C (hãy coi đó là đầu tư)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "修繕費",
+        "hira": "しゅうぜんひ",
+        "hv": "TU THIỆN PHÍ",
+        "meaning": "chi phí sửa chữa"
+      },
+      {
+        "word": "賃貸",
+        "hira": "ちんたい",
+        "hv": "NHẪM THẢI",
+        "meaning": "cho thuê / đi thuê (nhà)"
+      },
+      {
+        "word": "破産する",
+        "hira": "はさんする",
+        "hv": "PHÁ SẢN",
+        "meaning": "phá sản"
+      },
+      {
+        "word": "縛る",
+        "hira": "しばる",
+        "hv": "PHƯỢC",
+        "meaning": "trói buộc"
+      },
+      {
+        "word": "投資",
+        "hira": "とうし",
+        "hv": "ĐẦU TƯ",
+        "meaning": "đầu tư"
+      },
+      {
+        "word": "値下がりする",
+        "hira": "ねさがりする",
+        "hv": "TRỊ HẠ",
+        "meaning": "giảm giá, mất giá"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "問題III-3 (Bài 3)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 52–53)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "英語の早期教育について質問しました。3人の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về việc giáo dục tiếng Anh sớm. Hãy đọc ý kiến của 3 người rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "A氏",
+        "jp": "ほとんどの日本人は高校まで6年間も英語教育を受けているにも関わらず英語が話せません。簡単なことでも発音が悪くて通じなかったという話も聞きます。発音のことを考えると早期教育が大切です。ですから子供たちのために赤ちゃんのように自然に英語が口から出てくる環境を作ってやりたいです。世界共通語になりつつある英語ができなければ国の経済力が衰えて、世界との競争に負けてしまうでしょう。早期教育をするべきだと思います。",
+        "vi": "Hầu hết người Nhật dù học tiếng Anh suốt 6 năm đến hết cấp 3 vẫn không nói được. Tôi còn nghe chuyện những điều đơn giản nhưng vì phát âm tệ nên người ta không hiểu. Nghĩ đến vấn đề phát âm thì giáo dục sớm rất quan trọng. Vì thế tôi muốn tạo ra môi trường để trẻ em bật ra tiếng Anh tự nhiên như em bé. Nếu không giỏi tiếng Anh — ngôn ngữ đang dần trở thành ngôn ngữ chung của thế giới — thì kinh tế đất nước sẽ suy yếu và thua trong cuộc cạnh tranh toàn cầu. Tôi nghĩ nên giáo dục sớm."
+      },
+      {
+        "label": "B氏",
+        "jp": "私は海外で育って日本語も英語も中途半端になった子供を大勢見ています。まず日本語を身につけるほうが大切だと思います。今のままで小学校で英語を教えたら他の学科も駄目になります。学力が落ちているのにさらに時間が減ったら結果は明らかです。それに英語が教えられる教師もほとんどいないですし週1時間程度では挨拶程度しかできるようにならないでしょう。発音をよくするために早く習わせるという考えもありますが、発音が悪くても通じれば十分です。発音は国によってもずいぶん違います。自分の意見が言えるなら下手な英語でもいいのではないでしょうか。",
+        "vi": "Tôi thấy rất nhiều trẻ lớn lên ở nước ngoài mà cả tiếng Nhật lẫn tiếng Anh đều dở dang. Tôi nghĩ trước tiên việc nắm vững tiếng Nhật quan trọng hơn. Cứ như hiện nay mà dạy tiếng Anh ở tiểu học thì các môn khác cũng hỏng mất. Học lực đang giảm sút mà thời lượng học lại bị bớt đi nữa thì kết quả quá rõ ràng. Hơn nữa giáo viên có thể dạy tiếng Anh cũng hầu như không có, mà tuần 1 tiếng thì chắc chỉ học được vài câu chào hỏi. Dù có ý kiến bảo cho học sớm để phát âm chuẩn, nhưng phát âm kém mà giao tiếp hiểu nhau được là đủ rồi. Phát âm tùy quốc gia cũng khác nhau nhiều lắm. Miễn nói được ý kiến của mình thì tiếng Anh kém chút cũng chẳng sao?"
+      },
+      {
+        "label": "C氏",
+        "jp": "お金があるなら子供に海外体験をさせたいですね。広い世界があることや全く違う人々が暮らしていることを教えたいです。日本では外国人と知り合う機会はほとんどありません。ですから小学校の英語教育は外国人とふれ合ったりして英語に興味を持つだけでもいいです。大人になってからでは言葉は身に付かないという人がいますが、私の周りには日本語がぺらぺら話せる<u>①そういう外国人</u>が大勢います。日本語のマンガやアニメを知りたいという動機で日本語を勉強し始めた人たちです。ですから子供達に英語を勉強したいと思わせる環境を与えることが一番大切だと思います。",
+        "vi": "Nếu có tiền tôi muốn cho con đi trải nghiệm nước ngoài. Muốn dạy con biết thế giới rộng lớn và có những con người hoàn toàn khác đang sinh sống. Ở Nhật hầu như chẳng có cơ hội quen biết người nước ngoài. Vì thế giáo dục tiếng Anh ở tiểu học chỉ cần để trẻ tiếp xúc với người nước ngoài và nảy sinh hứng thú với tiếng Anh thôi là tốt rồi. Có người bảo lớn lên rồi thì không học được ngoại ngữ đâu, nhưng quanh tôi có rất nhiều ① người nước ngoài như thế mà nói tiếng Nhật lưu loát. Họ bắt đầu học tiếng Nhật vì động lực muốn hiểu manga và anime Nhật Bản. Vì vậy tôi nghĩ điều quan trọng nhất là tạo môi trường khiến trẻ em muốn học tiếng Anh."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 ①そういう外国人とはどういう外国人か。",
+        "q_vi": "Câu 1: ① 'Người nước ngoài như thế' là người nước ngoài thế nào?",
+        "options": [
+          "日本で暮らしている日本語がぺらぺらの外国人",
+          "大人になってから日本語を勉強した外国人",
+          "日本のマンガやアニメが好きな外国人",
+          "日本で育ったから日本語がぺらぺらになった外国人"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Chỉ thị từ 「そういう」 trỏ trực tiếp về cụm 「大人になってからでは言葉は身に付かない」 ngay trước đó → chỉ <strong>những người nước ngoài học tiếng Nhật từ khi đã trưởng thành</strong>."
+      },
+      {
+        "q": "問2 3人の英語の早期教育に対する考えはどれか。",
+        "q_vi": "Câu 2: Quan điểm của 3 người về giáo dục tiếng Anh sớm là câu nào?",
+        "options": [
+          "A氏は早いほどいい、B氏とC氏は遅いほどいいと言っている。",
+          "A氏と違ってB氏やC氏は発音は気にしなくてもいいと言っている。",
+          "A氏は積極的に賛成、B氏は反対、C氏は賛成と言っている。",
+          "A氏は賛成、B氏は反対、C氏はどちらでもいいと言っている。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> A (tích cực tán thành), B (phản đối vì lo ảnh hưởng tiếng Nhật và các môn khác), C (tán thành ở mức độ tạo cơ hội tiếp xúc và khơi gợi hứng thú học tiếng Anh ở tiểu học)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "早期教育",
+        "hira": "そうききょういく",
+        "hv": "TẢO KỲ GIÁO DỤC",
+        "meaning": "giáo dục sớm"
+      },
+      {
+        "word": "衰える",
+        "hira": "おとろえる",
+        "hv": "SUY",
+        "meaning": "suy yếu, suy giảm"
+      },
+      {
+        "word": "中途半端",
+        "hira": "ちゅうとはんぱ",
+        "hv": "TRUNG ĐỒ BÁN ĐOAN",
+        "meaning": "nửa vời, dở dang"
+      },
+      {
+        "word": "ふれ合う",
+        "hira": "ふれあう",
+        "hv": "XÚC HỢP",
+        "meaning": "tiếp xúc, giao lưu"
+      },
+      {
+        "word": "ぺらぺら",
+        "hira": "ぺらぺら",
+        "hv": "",
+        "meaning": "trôi chảy, lưu loát"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "問題III-4 (Bài 4)",
+    "source": "Dokkai Mondai 55+ N2 — 問題III (trang 54–55)",
+    "docType": "統合理解 (Hiểu tổng hợp)",
+    "intro": "生き方について質問しました。3人の意見を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Câu hỏi về cách sống. Hãy đọc ý kiến của 3 người rồi chọn đáp án đúng nhất.",
+    "sections": [
+      {
+        "label": "Aさん",
+        "jp": "私は若い頃美術大学に行って画家になりたかったのですが、家族の反対があってあきらめて経済学部に入りました。卒業後は一流企業で働き、部長にまでなりました。その間結婚して息子と娘がいます。家も買えましたしそれなりの財産もありますから、老後の心配もありません。絵は趣味としてずっと続けていました。今年定年を迎えますから、これからはもっと絵が描けると今からわくわくしています。",
+        "vi": "Hồi trẻ tôi muốn vào đại học mỹ thuật để trở thành họa sĩ, nhưng vì gia đình phản đối nên tôi từ bỏ và vào khoa kinh tế. Tốt nghiệp xong tôi làm ở công ty hàng đầu, lên đến chức trưởng phòng. Trong thời gian đó tôi kết hôn và có cả con trai lẫn con gái. Nhà cũng mua rồi, tài sản cũng kha khá nên không lo lắng gì về tuổi già. Hội họa tôi vẫn luôn duy trì như một sở thích. Năm nay tôi nghỉ hưu rồi, từ giờ có thể vẽ nhiều hơn nữa nên giờ tôi đang rất háo hức."
+      },
+      {
+        "label": "Bさん",
+        "jp": "私は俳優になりたくて親の反対を振り切って、高校を卒業すると東京に出てきました。小さな劇団で長い間働きましたが、劇団からもらう給料ではとても暮らせませんでした。経済的には苦しかったですが、好きなことをしていましたし、周りの仲間も演劇に情熱を持っている人ばかりだったので楽しかったです。しかし結婚をきっかけに演劇をあきらめて会社に勤めることにしました。今では子供もできて幸せです。若い頃情熱を傾けたことは実を結ばなかったけれども大切な思い出です。",
+        "vi": "Tôi muốn làm diễn viên nên đã gạt bỏ sự phản đối của bố mẹ, tốt nghiệp cấp 3 là lên Tokyo ngay. Tôi làm ở một đoàn kịch nhỏ suốt thời gian dài, nhưng lương từ đoàn kịch không đủ sống. Tuy kinh tế khó khăn, nhưng tôi được làm điều mình thích và đồng nghiệp xung quanh ai cũng đầy nhiệt huyết với sân khấu nên rất vui. Tuy nhiên nhân dịp kết hôn tôi quyết định từ bỏ sân khấu và đi làm công ty. Giờ đây có con cái rồi tôi thấy rất hạnh phúc. Dù nhiệt huyết tuổi trẻ không đơm hoa kết trái nhưng đó vẫn là kỷ niệm quý giá."
+      },
+      {
+        "label": "Cさん",
+        "jp": "私は自分の夢があきらめきれずに相変わらず苦しい生活をしています。家族もいませんし、田舎に住んでいて野菜などは自分で作っていますから生活費はあまりかかりません。毎日好きな本を読んで、小説を書き続けています。私は最低の生活ができればそれ以上のお金は必要ないと思っています。家族がいたらと思うこともありますが、結局人間は1人だと思います。将来のことは考えても仕方がありません。これが私の人生なのですから。",
+        "vi": "Tôi không thể từ bỏ được ước mơ của mình nên vẫn tiếp tục sống cuộc đời khó khăn như xưa. Không có gia đình, lại sống ở quê tự trồng rau nên sinh hoạt phí không tốn mấy. Mỗi ngày tôi đọc sách mình thích và tiếp tục viết tiểu thuyết. Tôi nghĩ chỉ cần duy trì mức sống tối thiểu là đủ, không cần nhiều tiền hơn nữa. Đôi lúc tôi cũng nghĩ giá có gia đình thì sao, nhưng rốt cuộc con người vẫn chỉ có một mình mà thôi. Nghĩ về tương lai cũng chẳng giải quyết được gì. Bởi vì đây chính là cuộc đời của tôi."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 3人の生き方と合っているのはどれか。",
+        "q_vi": "Câu 1: Câu nào khớp với cách sống của cả 3 người?",
+        "options": [
+          "3人とも結婚するかどうかで好きな道に進むかどうかを決めている。",
+          "自分の選んだ生き方に不満な人もいる。",
+          "3人ともこれからが本当に好きなことが出来ると考えている。",
+          "3人とも自分の人生はこれでいいと考えている。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Cả 3 người đều hài lòng và chấp nhận cuộc đời mình đã chọn: A (háo hức vẽ tranh tuổi hưu, không lo tài chính), B (giờ có con cái hạnh phúc, tuổi trẻ là kỷ niệm quý giá), C ('đây chính là cuộc đời của tôi' - これが私の人生なのですから)."
+      },
+      {
+        "q": "問2 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 2: Nội dung nào khớp với bài văn?",
+        "options": [
+          "AさんとBさんは親の反対を受けたがCさんは反対がなかった。",
+          "AさんとBさんは夢をあきらめたがCさんはあきらめていない。",
+          "AさんとBさんは家族の反対に従ったがCさんは家族がいない。",
+          "AさんとCさんはこれから夢を追いかけるつもりだがBさんはあきらめた。"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> A từ bỏ (gia đình phản đối), B từ bỏ (nhân dịp kết hôn), còn C thì <strong>không thể từ bỏ ước mơ</strong> (自分の夢があきらめきれずに) và vẫn đang viết tiểu thuyết mỗi ngày."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "振り切る",
+        "hira": "ふりきる",
+        "hv": "CHẤN THIẾT",
+        "meaning": "gạt bỏ, phớt lờ (sự phản đối)"
+      },
+      {
+        "word": "劇団",
+        "hira": "げきだん",
+        "hv": "KỊCH ĐOÀN",
+        "meaning": "đoàn kịch"
+      },
+      {
+        "word": "情熱を傾ける",
+        "hira": "じょうねつをかたむける",
+        "hv": "TÌNH NHIỆT KHUYNH",
+        "meaning": "dành trọn nhiệt huyết"
+      },
+      {
+        "word": "実を結ぶ",
+        "hira": "みをむすぶ",
+        "hv": "THỰC KẾT",
+        "meaning": "đơm hoa kết trái, thành công"
+      },
+      {
+        "word": "相変わらず",
+        "hira": "あいかわらず",
+        "hv": "TƯƠNG BIẾN",
+        "meaning": "vẫn như xưa, không đổi"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 17.5;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(14, Math.min(25, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false; currentIdx = idx; showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) { selectExercise(data.length - 1); return; }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) { selectExercise(next); }
+      else if (next === data.length && dir === 1) { showFinishScreen(); }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0; let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (selectedMap[`${pIdx}-${qIdx}`] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() { selectedMap = {}; selectExercise(0); }
+
+    function resetCurrent() {
+      data[currentIdx].questions.forEach((_, qIdx) => { delete selectedMap[`${currentIdx}-${qIdx}`]; });
+      showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function pickOption(qIdx, optIdx) { selectedMap[`${currentIdx}-${qIdx}`] = optIdx; render(); }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      document.getElementById('navTabs').innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const sectionsHtml = item.sections.map(s => `
+        <div class="passage-card">
+          <div class="sec-label">${s.label}</div>
+          <div class="jp-text">${s.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${s.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})"><span class="opt-num">${optIdx + 1}</span><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}"><strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr><td><strong>${v.word}</strong></td><td>${v.hira}</td><td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td><td>${v.meaning}</td></tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="intro-box">
+          <strong>${item.intro}</strong>
+          <div class="vi-trans ${showTrans ? 'show' : ''}" style="margin-top:6px;">${item.intro_vi}</div>
+        </div>
+        ${sectionsHtml}
+        ${notesHtml}
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}</button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}</button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}</button>
+        </div>
+        ${questionsHtml}
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead><tr><th>Từ vựng</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
